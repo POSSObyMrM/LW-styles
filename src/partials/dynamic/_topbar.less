@@ -50,6 +50,21 @@ head:has(link[rel="canonical"][href*="/chutes"]) + body #pageContent   {
     background-color: var(--gray-bg) !important; 
 }
 
+/* Icono del menú móvil (hamburguesa y X) en salmón sobre negro */
+/* Páginas oscuras: icono del menú en salmón mientras está cerrado */
+head:has(link[rel="canonical"]:is([href*="/course/"], [href*="/programas"], [href*="/cursos"], [href*="/chutes"])) + body .lw-topbar-hamburger-button[aria-expanded="false"] {
+  filter: none;
+}
+
+head:has(link[rel="canonical"]:is([href*="/course/"], [href*="/programas"], [href*="/cursos"], [href*="/chutes"])) + body .lw-topbar-hamburger-button[aria-expanded="false"]::before {
+  background-color: #F7C8B9 !important;
+  box-shadow: 0 20px 0 0 #F7C8B9 !important;
+}
+
+head:has(link[rel="canonical"]:is([href*="/course/"], [href*="/programas"], [href*="/cursos"], [href*="/chutes"])) + body .lw-topbar-hamburger-button[aria-expanded="false"]::after {
+  background-color: #F7C8B9 !important;
+}
+
 head:has(link[rel="canonical"][href*="/course/"]) + body .lw-topbar .learnworlds-section-content:before,
 head:has(link[rel="canonical"][href*="/course/"]) + body .lw-topbar .learnworlds-section-content:after,
 head:has(link[rel="canonical"][href*="/programas"]) + body .lw-topbar .learnworlds-section-content:before,
